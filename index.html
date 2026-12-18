@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d3a">
+  <meta name="description" content="Angket layanan Bimbingan dan Konseling SMAS IT Darut Taqwa Ponorogo Tahun Ajaran 2026/2027.">
+  <link rel="icon" href="data:,">
+  <title>Angket Minat, Bakat &amp; Jurusan Kuliah | SMAS IT Darut Taqwa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #174d3a;
+      --green-2: #24674d;
+      --mint: #eff7f2;
+      --gold: #d3aa32;
+      --ink: #1d2b27;
+      --muted: #64716c;
+      --line: #d8e1dc;
+      --paper: #fff;
+      --soft: #f7faf8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f4; color: var(--ink); line-height: 1.55; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .hero { padding: 2rem 1rem 1.7rem; color: #fff; background: var(--green); border-bottom: 6px solid var(--gold); }
+    .hero-inner, main, footer { width: min(100% - 2rem, 1020px); margin-inline: auto; }
+    .eyebrow { margin: 0 0 .45rem; color: #d5e8dc; font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 860px; margin: 0; font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.12; }
+    .subtitle { margin: .7rem 0 0; color: #e4eee8; }
+    main { padding-block: 1.5rem 3rem; }
+    .notice { padding: 1rem 1.1rem; margin-bottom: 1rem; border: 1px solid #e8d27f; border-left: 5px solid var(--gold); border-radius: .55rem; background: #fffbed; }
+    .notice strong { color: #76530b; }
+    .panel, .survey-section { margin: 1rem 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); box-shadow: 0 4px 18px #173a2b0a; }
+    .panel h2, .survey-section h2 { margin: 0 0 .4rem; color: var(--green); font-size: 1.25rem; }
+    .section-intro { margin: 0 0 1rem; color: var(--muted); }
+    .section-kicker { margin: -.25rem 0 1rem; color: var(--green-2); font-weight: 700; }
+    .identity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
+    .field { display: grid; gap: .3rem; }
+    .field label, .field-label { font-weight: 700; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="number"] {
+      width: 100%; min-height: 2.75rem; padding: .55rem .7rem; border: 1px solid #bdcbc3; border-radius: .45rem; background: #fff; color: var(--ink);
+    }
+    input:focus-visible, button:focus-visible { outline: 3px solid #d3aa3277; outline-offset: 2px; }
+    .inline-choices, .choice-list { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+    .choice { display: inline-flex; align-items: flex-start; gap: .45rem; min-height: 1.7rem; }
+    .choice input { margin-top: .3rem; accent-color: var(--green-2); }
+    .grid-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem; }
+    .choice-card { padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); }
+    .scale-list { display: grid; gap: .7rem; }
+    .scale-item { min-width: 0; padding: .8rem; margin: 0; border: 1px solid var(--line); border-radius: .55rem; background: #fff; }
+    .scale-item legend { width: 100%; padding: 0 .1rem .5rem; font-weight: 700; }
+    .scale-item legend strong { color: var(--green); }
+    .scale-options { display: grid; grid-template-columns: repeat(5, minmax(42px, 1fr)); gap: .35rem; }
+    .scale-choice { display: grid; justify-items: center; gap: .15rem; padding: .35rem .2rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--soft); }
+    .scale-choice:has(input:checked) { border-color: var(--green-2); color: var(--green); background: var(--mint); font-weight: 800; }
+    .scale-choice input { accent-color: var(--green-2); }
+    .scale-hint { display: flex; justify-content: space-between; gap: 1rem; margin: .3rem .1rem 0; color: var(--muted); font-size: .76rem; }
+    .dimension-item { display: grid; grid-template-columns: minmax(105px, .75fr) minmax(140px, 1fr) minmax(220px, 1.5fr) minmax(140px, 1fr); align-items: center; gap: .75rem; padding: .8rem; border: 1px solid var(--line); border-radius: .55rem; }
+    .dimension-name { font-weight: 750; }
+    .dimension-pole { color: var(--muted); font-size: .9rem; }
+    .dimension-item .scale-options { gap: .2rem; }
+    .question-list { display: grid; gap: .7rem; }
+    .question-card { padding: .9rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; }
+    .question-card h3 { margin: 0 0 .55rem; font-size: 1rem; }
+    .group-header { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-bottom: .5rem; color: var(--green); font-weight: 750; }
+    .talent-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    .talent-group { min-width: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--soft); }
+    .talent-group h3 { margin: 0 0 .4rem; color: var(--green); font-size: .95rem; }
+    .talent-group .choice { display: flex; margin: .3rem 0; }
+    .helper { margin: .45rem 0 0; color: var(--muted); font-size: .9rem; }
+    .validation-message { min-height: 1.4em; margin: .4rem 0 0; color: #a33324; font-weight: 700; }
+    .signature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1rem; text-align: center; }
+    .signature { display: flex; min-height: 130px; flex-direction: column; justify-content: space-between; align-items: center; }
+    .signature input { max-width: 220px; text-align: center; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding: 1rem 0; }
+    .primary-button { padding: .8rem 1.2rem; border: 0; border-radius: .5rem; color: #fff; background: var(--green); font-weight: 750; }
+    .primary-button:hover { background: #0e3c2b; }
+    .secondary-button { padding: .75rem 1rem; border: 1px solid var(--green-2); border-radius: .5rem; color: var(--green); background: #fff; font-weight: 700; }
+    footer { padding: 0 0 2rem; color: var(--muted); font-size: .85rem; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 760px) {
+      .identity-grid, .talent-grid, .group-header { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dimension-item { grid-template-columns: 1fr 1fr; }
+      .dimension-name { grid-column: 1 / -1; }
+      .dimension-item .scale-options { grid-column: 1 / -1; grid-row: 2; }
+      .signature-grid { grid-template-columns: 1fr; }
+      .signature { min-height: 95px; }
+    }
+
+    @media (max-width: 440px) {
+      .hero-inner, main, footer { width: min(100% - 1rem, 1020px); }
+      .identity-grid { grid-template-columns: 1fr; }
+      .talent-grid, .group-header { grid-template-columns: 1fr; }
+      .scale-item { padding: .65rem .5rem; }
+      .scale-options { gap: .2rem; }
+      .scale-choice { padding: .3rem .1rem; }
+    }
+
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      body { background: #fff; color: #111; font-size: 9.5pt; }
+      .hero { padding: 0 0 10px; color: #111; background: #fff; border-bottom: 3px solid var(--gold); }
+      .hero-inner, main, footer { width: 100%; }
+      .eyebrow, .subtitle { color: #333; }
+      h1 { font-size: 21pt; }
+      main { padding: 8px 0; }
+      .notice, .panel, .survey-section { box-shadow: none; }
+      .panel, .survey-section { padding: 10px; margin: 8px 0; }
+      .survey-section h2 { font-size: 13pt; }
+      .scale-list, .question-list, .talent-grid { gap: 5px; }
+      .scale-item, .question-card, .dimension-item, .talent-group { break-inside: avoid; }
+      .scale-item { padding: 5px 7px; }
+      .scale-choice { padding: 2px; }
+      .scale-choice input { width: 12px; height: 12px; }
+      .actions, footer { display: none; }
+      input[type="text"], input[type="tel"], input[type="date"], input[type="number"] { min-height: 25px; padding: 3px 5px; }
+      .signature { min-height: 105px; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">SMAS IT Darut Taqwa Ponorogo • Bimbingan dan Konseling (BK)</p>
+      <h1>Angket Pemetaan Minat, Bakat &amp; Jurusan Kuliah</h1>
+      <p class="subtitle">Tahun Ajaran 2026/2027 · Instrumen asesmen mandiri</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Privasi jawaban:</strong> Angket ini berjalan di perangkatmu. Jawaban tidak dikirim ke server dan tidak disimpan terpusat. Setelah selesai, pilih <b>Cetak / Simpan sebagai PDF</b>, lalu serahkan hasilnya kepada Guru BK. Gunakan perangkat pribadi atau hapus berkas setelah diserahkan.
+    </div>
+
+    <form id="survey-form">
+      <section class="panel" aria-labelledby="identitas-heading">
+        <h2 id="identitas-heading">Identitas Siswa</h2>
+        <p class="section-intro">Isi data diri dengan benar. Tanda * menunjukkan kolom wajib.</p>
+        <div class="identity-grid">
+          <div class="field"><label for="full-name">Nama lengkap *</label><input id="full-name" name="nama" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="class-name">Kelas *</label><input id="class-name" name="kelas" type="text" placeholder="Contoh: XII-A" required></div>
+          <div class="field"><label for="nisn">NISN *</label><input id="nisn" name="nisn" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Masukkan 10 digit NISN" required></div>
+          <div class="field"><label for="age">Usia (tahun) *</label><input id="age" name="usia" type="number" min="14" max="25" required></div>
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend class="field-label">Jenis kelamin *</legend>
+            <div class="inline-choices">
+              <label class="choice"><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+              <label class="choice"><input type="radio" name="gender" value="Perempuan" required> Perempuan</label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="entry-date">Tanggal isi *</label><input id="entry-date" name="tanggal" type="date" required></div>
+          <div class="field"><label for="phone">No. HP / WA</label><input id="phone" name="telepon" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="dream">Cita-cita awal</label><input id="dream" name="cita-cita" type="text"></div>
+        </div>
+      </section>
+
+      <section class="notice" aria-label="Petunjuk pengisian">
+        <strong>Petunjuk pengisian:</strong> Angket ini bukan ujian benar atau salah. Jawablah dengan jujur sesuai kondisi diri saat ini. Untuk skala 1–5, pilih angka yang paling menggambarkan dirimu: <b>1</b> = Sangat Tidak Sesuai / Tidak Suka, <b>2</b> = Kurang Sesuai, <b>3</b> = Cukup / Netral, <b>4</b> = Sesuai / Suka, <b>5</b> = Sangat Sesuai / Sangat Suka.
+      </section>
+
+      <section class="survey-section" id="section-a">
+        <h2>Bagian A. Minat &amp; Aktivitas</h2>
+        <p class="section-intro">Seberapa tertarik kamu mempelajari atau menekuni aktivitas pada bidang-bidang berikut?</p>
+        <div class="scale-list" id="interest-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-b">
+        <h2>Bagian B. Akademik &amp; Cara Belajar</h2>
+        <p class="section-intro">Pilih tepat 3 mata pelajaran yang paling kamu sukai/kuasai dan 1–2 yang paling kurang disukai. Satu mata pelajaran tidak dapat dipilih pada kedua kelompok.</p>
+        <h3>3 mata pelajaran paling disukai / dikuasai</h3>
+        <div class="grid-choices" id="favorite-subjects"></div>
+        <p id="favorite-error" class="validation-message" aria-live="polite"></p>
+        <h3>1–2 mata pelajaran paling kurang disukai</h3>
+        <div class="grid-choices" id="least-subjects"></div>
+        <p id="least-error" class="validation-message" aria-live="polite"></p>
+        <div class="identity-grid" style="margin-top:1rem">
+          <div class="field"><label for="avoid-subject">Pelajaran paling ingin dihindari</label><input id="avoid-subject" name="pelajaran-dihindari" type="text"></div>
+          <div class="field"><label for="average-grade">Nilai rata-rata rapor terakhir</label><input id="average-grade" name="nilai-rata-rata" type="number" min="0" max="100" step="0.01"></div>
+        </div>
+      </section>
+
+      <section class="survey-section" id="section-c">
+        <h2>Bagian C. Bakat &amp; Kemampuan</h2>
+        <p class="section-intro">Nilai sejauh mana pernyataan berikut menggambarkan kemampuan alami dirimu.</p>
+        <div class="scale-list" id="intelligence-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-d">
+        <h2>Bagian D. Kepribadian &amp; Gaya Kerja</h2>
+        <h3>D.1 Tipe Kepribadian Karier Holland (RIASEC)</h3>
+        <div class="scale-list" id="riasec-list"></div>
+        <h3>D.2 Lima Dimensi Perilaku Kerja</h3>
+        <p class="section-intro">Pilih posisi angka yang mendekati kecenderunganmu di antara dua kutub berikut.</p>
+        <div class="scale-list" id="dimension-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-e">
+        <h2>Bagian E. Rencana Karier &amp; Nilai Hidup</h2>
+        <p class="section-intro">Seberapa sesuai jalur karier berikut dengan tujuan, gaya kerja, dan nilai hidup yang kamu inginkan?</p>
+        <div class="scale-list" id="career-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-f">
+        <h2>Bagian F. Situasi Nyata &amp; Observasi Khusus</h2>
+        <p class="section-intro">Pilih satu jawaban yang paling menggambarkan dirimu saat ini pada setiap pertanyaan.</p>
+        <div class="question-list" id="scenario-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-g">
+        <h2>Bagian G. Pertimbangan Realistis</h2>
+        <p class="section-intro">Beri tanda centang pada jawaban yang sesuai dengan situasi nyata keluarga dan rencanamu. Kamu boleh memilih lebih dari satu.</p>
+        <div class="question-list" id="realities-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-h">
+        <h2>Bagian H. Talent Matrix 3 Dimensi</h2>
+        <p class="section-intro">Berilah penilaian jujur terhadap kesiapan dirimu saat ini (1 = Sangat Kurang, 5 = Sangat Baik).</p>
+        <div class="scale-list" id="talent-matrix-list"></div>
+      </section>
+
+      <section class="survey-section" id="section-i">
+        <h2>Bagian I. Peta 34 Bakat</h2>
+        <p class="section-intro">Pilih tepat <b>7 bakat</b> yang paling menggambarkan dirimu (Bakat Utama).</p>
+        <div class="talent-grid" id="talent-map"></div>
+        <p id="talent-error" class="validation-message" aria-live="polite"></p>
+      </section>
+
+      <section class="survey-section">
+        <h2>Konfirmasi &amp; Nama</h2>
+        <p class="section-intro">Instrumen ini membantu refleksi dan pemetaan awal, bukan diagnosis atau penentu tunggal jurusan. Diskusikan hasilnya bersama Guru BK dan orang tua/wali.</p>
+        <div class="signature-grid">
+          <div class="signature"><div>Mengetahui,<br><b>Orang Tua / Wali Siswa</b></div><div class="field"><label for="parent-name">Nama orang tua/wali</label><input id="parent-name" name="nama-orang-tua" type="text"></div></div>
+          <div class="signature"><div>Mengetahui,<br><b>Guru BK SMAS IT Darut Taqwa</b></div><div class="field"><label for="counselor-name">Nama Guru BK</label><input id="counselor-name" name="nama-guru-bk" type="text"></div></div>
+          <div class="signature"><div>Ponorogo,<br><b>Siswa yang Mengisi</b></div><div class="field"><label for="student-signature">Nama siswa</label><input id="student-signature" name="nama-siswa-konfirmasi" type="text"></div></div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="primary-button" type="submit">Cetak / Simpan sebagai PDF</button>
+        <button class="secondary-button" type="reset">Kosongkan jawaban</button>
+        <span class="helper">Pada dialog cetak, pilih “Simpan sebagai PDF” untuk menyimpan berkas jawaban.</span>
+      </div>
+    </form>
+  </main>
+  <footer>Angket Layanan Bimbingan dan Konseling • SMAS IT Darut Taqwa Ponorogo • Tahun Ajaran 2026/2027</footer>
+
+  <script>
+    const subjects = [
+      "Matematika / Kalkulus", "Ekonomi / Akuntansi", "Bahasa Indonesia", "PAI / Bahasa Arab",
+      "Fisika", "Sosiologi / Antropologi", "Bahasa Inggris", "Seni Budaya / Prakarya",
+      "Kimia / Biologi", "Sejarah / Geografi / PPKn", "Informatika / TIK", "PJOK / Olahraga"
+    ];
+
+    const interests = [
+      ["Ekonomi & Bisnis", "Tertarik pada uang, pasar, organisasi, memimpin, atau membangun usaha."],
+      ["Informatika & Data", "Betah di depan komputer, berpikir sistematis, pemrograman, dan teknologi."],
+      ["Hukum, Politik & Pemerintahan", "Kritis, pandai berargumen, peduli keadilan dan kebijakan publik."],
+      ["Sains Murni & Matematika", "Suka bertanya “kenapa”, mendalami konsep sampai tuntas, dan riset."],
+      ["Komunikasi & Media", "Luwes berbicara, suka bercerita, jurnalistik, dan dunia media/konten."],
+      ["Bahasa & Humaniora", "Suka membaca, menulis, belajar bahasa asing, budaya, dan sejarah."],
+      ["Pendidikan & Keguruan", "Sabar, senang menjelaskan materi, dan ingin mendidik generasi berikutnya."],
+      ["Kedokteran & Kesehatan", "Tertarik pada tubuh manusia, siap belajar lama, dan menolong pasien."],
+      ["Psikologi & Ilmu Sosial", "Peka, suka memahami perilaku manusia, dan membantu masyarakat."],
+      ["Seni & Desain", "Kreatif, peka estetika/visual, dan ingin karya dilihat banyak orang."],
+      ["Studi Islam", "Dekat dengan ilmu agama/bahasa Arab, ingin karier bernilai ibadah dan dakwah."],
+      ["Pertanian, Lingkungan & Kelautan", "Senang di alam, peduli pangan/lingkungan, suka kerja lapangan."]
+    ];
+    const intelligences = [
+      ["Logis-matematis", "Kuat menalar, berhitung, menganalisis data, dan melihat pola."],
+      ["Interpersonal", "Mudah memahami, bergaul, bernegosiasi, dan bekerja sama dengan orang lain."],
+      ["Intrapersonal (Reflektif)", "Mengenal diri sendiri, mandiri, paham emosi, dan suka merenung."],
+      ["Linguistik (Bahasa)", "Pandai merangkai kata, menulis, presentasi, dan belajar bahasa."],
+      ["Visual-spasial", "Peka terhadap bentuk, warna, ruang, gambar, dan pandai membayangkan."],
+      ["Musikal", "Peka terhadap nada, ritme, melodi, dan bunyi di sekitar."],
+      ["Kinestetik", "Terampil menggunakan gerakan tubuh dan tangan (olahraga, praktik, kerajinan)."],
+      ["Naturalis", "Peka dan peduli terhadap alam, tumbuhan, hewan, serta lingkungan hidup."],
+      ["Spiritual", "Dekat dengan nilai keagamaan, makna hidup, ibadah, dan perenungan ilahiah."]
+    ];
+    const riasec = [
+      ["R", "Realistis (Si Pelaku)", "Praktis, suka bekerja dengan tangan, alat, alam, dan hasil nyata."],
+      ["I", "Investigatif (Si Pemikir)", "Analitis, ingin tahu, suka memecahkan masalah dengan data/logika."],
+      ["A", "Artistik (Si Pencipta)", "Kreatif, ekspresif, butuh kebebasan berkarya dengan cara sendiri."],
+      ["S", "Sosial (Si Penolong)", "Empatik, senang membantu, mengajar, membimbing, dan melayani."],
+      ["E", "Wirausaha (Si Penggerak)", "Percaya diri, persuasif, senang memimpin dan mengambil peluang."],
+      ["C", "Konvensional (Si Pengatur)", "Teliti, rapi, nyaman dengan sistem, data, dan prosedur jelas."]
+    ];
+    const dimensions = [
+      ["Energi", "Introvert (Tenang/sendiri)", "Ekstrovert (Keramaian/interaksi)"],
+      ["Cara Kerja", "Terstruktur (Jadwal/aturan)", "Fleksibel (Spontan/adaptif)"],
+      ["Pengambilan Keputusan", "Logika (Data & fakta)", "Perasaan (Empati & nilai)"],
+      ["Sikap terhadap Risiko", "Hati-hati (Aman/terukur)", "Berani (Coba peluang baru)"],
+      ["Gaya Bekerja", "Mandiri (Fokus individu)", "Kolaboratif (Tim/komunitas)"]
+    ];
+    const careers = [
+      ["Wirausaha", "Membangun usaha sendiri dan menciptakan lapangan kerja."],
+      ["Profesional di Perusahaan", "Berkarier di perusahaan swasta/multinasional dengan jenjang jelas."],
+      ["Karier atau Studi Luar Negeri", "Kuliah lanjut, bekerja, atau berkarier di tingkat internasional."],
+      ["Abdi Negara (ASN / BUMN)", "Bekerja di instansi pemerintah atau BUMN yang stabil."],
+      ["Kreator & Freelancer", "Bekerja mandiri dengan proyek/konten, waktu dan lokasi fleksibel."],
+      ["Akademisi & Peneliti", "Melanjutkan S2/S3, meneliti, dan menjadi dosen atau ilmuwan."],
+      ["Pengabdian Sosial & Dakwah", "Berkarya di lembaga sosial, pendidikan, pesantren, atau dakwah."]
+    ];
+    const scenarios = [
+      ["Sepuluh tahun lagi, kamu membayangkan dirimu sebagai…", ["Pengusaha / manajer", "Tenaga ahli / profesional", "Pendidik / ustadz(ah) / peneliti", "Dokter / relawan sosial", "Kreator / seniman / arsitek", "Pegawai pemerintahan / diplomat"]],
+      ["Pernyataan mana yang paling “kamu banget”?", ["Aku ingin membangun sesuatu yang menghasilkan.", "Aku ingin memahami cara kerja sesuatu secara mendalam.", "Aku ingin hidupku bermanfaat langsung bagi banyak orang.", "Aku ingin mengekspresikan ide dan kreativitas secara bebas."]],
+      ["Kalau bisa magang sebulan penuh, kamu paling memilih di…", ["Bank atau perusahaan bisnis", "Perusahaan teknologi / startup", "Rumah sakit / klinik", "Studio kreatif / media", "Lembaga hukum / pemerintahan", "Pesantren / lembaga sosial / dakwah"]],
+      ["Apa arti sukses yang paling penting bagimu?", ["Mapan secara finansial", "Ahli dan dihormati di bidangku", "Hidup berkah & bermanfaat bagi umat", "Punya kebebasan waktu dan berkarya"]],
+      ["Kalau melihat teman terluka atau sakit, reaksi pertamamu adalah…", ["Mengatur keadaan dan cepat mencari bantuan", "Langsung merawat & menenangkannya", "Menganalisis penyebab dan cara penanganan yang tepat", "Menemaninya sambil berdoa dan memberi semangat"]],
+      ["Seberapa yakin kamu dengan minat jurusanmu saat ini?", ["Sangat yakin", "Cukup yakin", "Masih ragu / bingung memilih", "Belum tahu sama sekali"]]
+    ];
+    const realities = [
+      ["Harapan orang tua terhadap pilihan jurusan/kariermu:", [
+        ["Mendukung penuh pilihan saya"], ["Mengarahkan ke jurusan tertentu", "parent-guidance"],
+        ["Berharap meneruskan usaha keluarga"], ["Belum pernah didiskusikan bersama"]
+      ]],
+      ["Rencana studi & pertimbangan biaya:", [
+        ["Tertarik kuliah di luar negeri (butuh persiapan bahasa/beasiswa)"],
+        ["Ingin cepat bekerja (pertimbangkan D3/D4 Vokasi)"],
+        ["Membutuhkan informasi beasiswa (KIP Kuliah / Unggulan / Zakat / Prestasi Tahfidz)"],
+        ["Ada catatan kesehatan khusus (mis. buta warna)", "health-note"]
+      ]]
+    ];
+    const matrix = [
+      ["Kinerja (P)", "Nilai rapor, ketuntasan tugas, prestasi lomba/tahfidz, dan peran di organisasi."],
+      ["Potensi (T)", "Kecepatan belajar hal baru, daya bangkit saat gagal, rasa ingin tahu, dan adaptasi."],
+      ["Kompetensi (K1)", "Literasi membaca: Mampu memahami bacaan panjang / buku teks dengan baik."],
+      ["Kompetensi (K2)", "Komunikasi ide: Mampu menyampaikan gagasan secara lisan dan tulisan."],
+      ["Kompetensi (K3)", "Literasi teknologi: Terampil memakai perangkat digital untuk belajar dan riset."],
+      ["Kompetensi (K4)", "Manajemen diri: Mampu mengatur waktu, jadwal, dan belajar mandiri."],
+      ["Kompetensi (K5)", "Kerja sama tim: Mampu berkolaborasi efektif dalam tugas kelompok/organisasi."]
+    ];
+    const talentGroups = [
+      ["Kelompok Berpikir", ["Analis", "Pengumpul Informasi", "Ahli Strategi", "Pembelajar", "Penggagas Ide", "Penelusur Konteks", "Visioner", "Pemikir Mendalam"]],
+      ["Kelompok Berjuang", ["Pekerja Keras", "Fokus", "Penata", "Disiplin", "Pemulih", "Bertanggung Jawab", "Teliti", "Adil", "Berprinsip"]],
+      ["Kelompok Memengaruhi", ["Kompetitif", "Penggerak", "Penyempurna", "Komunikator", "Percaya Diri", "Pemimpin Tegas", "Ingin Berpengaruh", "Pemikat"]],
+      ["Kelompok Berelasi", ["Mudah Beradaptasi", "Sahabat Dekat", "Optimis", "Empati", "Pengamat Individu", "Perangkul", "Pengembang Orang", "Penyelaras", "Penghubung Makna"]]
+    ];
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function addScaleOptions(container, name, required = true, leftPole, rightPole, groupLabel = name) {
+      const options = element("div", "scale-options");
+      options.setAttribute("role", "radiogroup");
+      options.setAttribute("aria-label", groupLabel);
+      for (let value = 1; value <= 5; value++) {
+        const label = element("label", "scale-choice");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = name;
+        input.value = String(value);
+        input.required = required;
+        const text = element("span", "", String(value));
+        label.append(input, text);
+        options.append(label);
+      }
+      container.append(options);
+      if (leftPole || rightPole) {
+        const hint = element("div", "scale-hint");
+        hint.append(element("span", "", `1 — ${leftPole}`), element("span", "", `${rightPole} — 5`));
+        container.append(hint);
+      }
+    }
+
+    function renderScales(targetId, items, prefix) {
+      const target = document.getElementById(targetId);
+      items.forEach((item, index) => {
+        const fieldset = element("fieldset", "scale-item");
+        const legend = element("legend");
+        const title = Array.isArray(item) ? item[0] : item[1];
+        const description = Array.isArray(item) ? item[1] : item[2];
+        if (item.length === 3) {
+          legend.append(element("strong", "", item[0]), document.createTextNode(` — ${item[1]}: ${item[2]}`));
+        } else {
+          legend.append(element("strong", "", title), document.createTextNode(`: ${description}`));
+        }
+        fieldset.append(legend);
+        addScaleOptions(fieldset, `${prefix}-${index + 1}`);
+        target.append(fieldset);
+      });
+    }
+
+    function renderDimensions() {
+      const target = document.getElementById("dimension-list");
+      dimensions.forEach(([title, left, right], index) => {
+        const item = element("div", "dimension-item");
+        item.append(element("div", "dimension-name", title), element("div", "dimension-pole", left));
+        addScaleOptions(item, `dimension-${index + 1}`, true, undefined, undefined, title);
+        item.append(element("div", "dimension-pole", right));
+        target.append(item);
+      });
+    }
+
+    function renderCheckboxes(targetId, items, name, className = "choice-card") {
+      const target = document.getElementById(targetId);
+      items.forEach((item, index) => {
+        const text = Array.isArray(item) ? item[0] : item;
+        const suffix = Array.isArray(item) ? item[1] : "";
+        const label = element("label", `choice ${className}`);
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = name;
+        input.value = text;
+        input.id = `${name}-${index + 1}`;
+        label.append(input, document.createTextNode(text));
+        target.append(label);
+        if (suffix === "parent-guidance") {
+          const field = element("div", "field");
+          field.style.margin = ".5rem 0";
+          const inputText = document.createElement("input");
+          inputText.type = "text";
+          inputText.name = "jurusan-arahan-orang-tua";
+          inputText.id = "parent-guidance";
+          inputText.placeholder = "Tuliskan jurusan yang diarahkan";
+          inputText.setAttribute("aria-label", "Jurusan yang diarahkan orang tua");
+          field.append(inputText);
+          target.append(field);
+        }
+        if (suffix === "health-note") {
+          const field = element("div", "field");
+          field.style.margin = ".5rem 0";
+          const inputText = document.createElement("input");
+          inputText.type = "text";
+          inputText.name = "catatan-kesehatan";
+          inputText.id = "health-note";
+          inputText.placeholder = "Tuliskan catatan kesehatan (opsional)";
+          inputText.setAttribute("aria-label", "Catatan kesehatan khusus");
+          field.append(inputText);
+          target.append(field);
+        }
+      });
+    }
+
+    function renderScenarios() {
+      const target = document.getElementById("scenario-list");
+      scenarios.forEach(([question, choices], index) => {
+        const card = element("fieldset", "question-card");
+        const legend = element("legend", "", `${index + 1}. ${question}`);
+        legend.style.fontWeight = "750";
+        legend.style.marginBottom = ".55rem";
+        card.append(legend);
+        const list = element("div", "grid-choices");
+        choices.forEach((choice, choiceIndex) => {
+          const label = element("label", "choice choice-card");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `situasi-${index + 1}`;
+          input.value = choice;
+          input.required = true;
+          input.id = `situasi-${index + 1}-${choiceIndex + 1}`;
+          label.append(input, document.createTextNode(choice));
+          list.append(label);
+        });
+        card.append(list);
+        target.append(card);
+      });
+    }
+
+    function renderRealities() {
+      const target = document.getElementById("realities-list");
+      realities.forEach(([question, options], index) => {
+        const card = element("div", "question-card");
+        card.append(element("h3", "", `${index + 1}. ${question}`));
+        const list = element("div", "choice-list");
+        const groupName = `realitas-${index + 1}`;
+        renderCheckboxesInto(list, options, groupName);
+        card.append(list);
+        target.append(card);
+      });
+    }
+
+    function renderCheckboxesInto(target, items, name) {
+      items.forEach(([text, suffix], index) => {
+        const label = element("label", "choice");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = name;
+        input.value = text;
+        input.id = `${name}-${index + 1}`;
+        label.append(input, document.createTextNode(text));
+        target.append(label);
+        if (suffix) {
+          const extra = document.createElement("input");
+          extra.type = "text";
+          extra.name = suffix === "parent-guidance" ? "jurusan-arahan-orang-tua" : "catatan-kesehatan";
+          extra.placeholder = suffix === "parent-guidance" ? "Tuliskan jurusan yang diarahkan" : "Tuliskan catatan kesehatan";
+          extra.setAttribute("aria-label", extra.placeholder);
+          extra.style.maxWidth = "300px";
+          target.append(extra);
+        }
+      });
+    }
+
+    function renderTalentMap() {
+      const target = document.getElementById("talent-map");
+      talentGroups.forEach(([heading, talents], groupIndex) => {
+        const group = element("div", "talent-group");
+        group.append(element("h3", "", heading));
+        talents.forEach((talent, talentIndex) => {
+          const label = element("label", "choice");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.name = "bakat-utama";
+          input.value = talent;
+          input.id = `talent-${groupIndex + 1}-${talentIndex + 1}`;
+          label.append(input, document.createTextNode(talent));
+          group.append(label);
+        });
+        target.append(group);
+      });
+    }
+
+    renderScales("interest-list", interests, "minat");
+    renderCheckboxes("favorite-subjects", subjects, "pelajaran-disukai");
+    renderCheckboxes("least-subjects", subjects, "pelajaran-kurang-disukai");
+    renderScales("intelligence-list", intelligences, "kecerdasan");
+    renderScales("riasec-list", riasec, "riasec");
+    renderDimensions();
+    renderScales("career-list", careers, "karier");
+    renderScenarios();
+    renderRealities();
+    renderScales("talent-matrix-list", matrix, "matrix");
+    renderTalentMap();
+
+    const form = document.getElementById("survey-form");
+    const favoriteInputs = [...form.querySelectorAll('input[name="pelajaran-disukai"]')];
+    const leastInputs = [...form.querySelectorAll('input[name="pelajaran-kurang-disukai"]')];
+    const talentInputs = [...form.querySelectorAll('input[name="bakat-utama"]')];
+
+    function selectedValues(inputs) {
+      return new Set(inputs.filter(input => input.checked).map(input => input.value));
+    }
+
+    function updateSelectionValidation() {
+      const favorites = selectedValues(favoriteInputs);
+      const least = selectedValues(leastInputs);
+      const overlap = [...favorites].some(value => least.has(value));
+      const favoritesValid = favorites.size === 3 && !overlap;
+      const leastValid = least.size >= 1 && least.size <= 2 && !overlap;
+      favoriteInputs[0].setCustomValidity(favoritesValid ? "" : "Pilih tepat 3 pelajaran disukai dan jangan memilih pelajaran yang sama di kelompok kurang disukai.");
+      leastInputs[0].setCustomValidity(leastValid ? "" : "Pilih 1–2 pelajaran kurang disukai dan jangan memilih pelajaran yang sama di kelompok disukai.");
+      document.getElementById("favorite-error").textContent = favorites.size === 3 && !overlap ? "" : "Pilih tepat 3; pastikan tidak ada pilihan yang sama dengan kelompok kurang disukai.";
+      document.getElementById("least-error").textContent = leastValid ? "" : "Pilih 1–2 mata pelajaran; pilihan tidak boleh sama dengan kelompok disukai.";
+
+      const talentCount = talentInputs.filter(input => input.checked).length;
+      const talentValid = talentCount === 7;
+      talentInputs[0].setCustomValidity(talentValid ? "" : "Pilih tepat 7 bakat utama.");
+      document.getElementById("talent-error").textContent = talentValid ? "" : `Bakat utama terpilih: ${talentCount} dari 7.`;
+      return favoritesValid && leastValid && talentValid;
+    }
+
+    [...favoriteInputs, ...leastInputs, ...talentInputs].forEach(input => input.addEventListener("change", updateSelectionValidation));
+    form.addEventListener("reset", () => {
+      requestAnimationFrame(() => {
+        const today = new Date();
+        today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+        document.getElementById("entry-date").value = today.toISOString().slice(0, 10);
+        updateSelectionValidation();
+      });
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      updateSelectionValidation();
+      if (!form.reportValidity()) return;
+      window.print();
+    });
+
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById("entry-date").value = now.toISOString().slice(0, 10);
+    updateSelectionValidation();
+  </script>
+</body>
+</html>
